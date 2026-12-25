@@ -4,7 +4,7 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { NgbCarousel, NgbSlide } from '@ng-bootstrap/ng-bootstrap';
 
@@ -12,6 +12,7 @@ import { NgbCarousel, NgbSlide } from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-banner-demo',
     templateUrl: './banner-demo.component.html',
     styleUrl: './banner-demo.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbCarousel, NgbSlide, NgClass]
 })
 export class BannerDemoComponent {
@@ -43,7 +44,7 @@ export class BannerDemoComponent {
       alt: 'Eben Monney',
       caption: 'Follow me on social media for updates and tips on using this startup project',
       class: 'btn btn-outline-secondary btn-sm',
-      link: 'https://www.ebenmonney.com/about'
+      link: 'https://www.youtube.com/@EbenMonney'
     }
   ];
 }

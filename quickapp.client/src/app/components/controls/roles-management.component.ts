@@ -4,8 +4,8 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, OnInit, TemplateRef, inject, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TableColumn, NgxDatatableModule, CellContext } from '@siemens/ngx-datatable';
 
@@ -26,7 +26,8 @@ interface RoleIndex extends Role {
   selector: 'app-roles-management',
   templateUrl: './roles-management.component.html',
   styleUrl: './roles-management.component.scss',
-  imports: [SearchBoxComponent, NgxDatatableModule, RoleEditorComponent, TranslateModule]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [SearchBoxComponent, NgxDatatableModule, RoleEditorComponent, TranslatePipe]
 })
 export class RolesManagementComponent implements OnInit {
   private alertService = inject(AlertService);
@@ -56,9 +57,9 @@ export class RolesManagementComponent implements OnInit {
 
     this.columns = [
       { prop: 'index', name: '#', width: 50, cellTemplate: this.indexTemplate(), canAutoResize: false },
-      { prop: 'name', name: gT('roles.management.Name'), width: 180 },
-      { prop: 'description', name: gT('roles.management.Description'), width: 320 },
-      { prop: 'usersCount', name: gT('roles.management.Users'), width: 50 },
+      { prop: 'name', name: gT('roles.management.Name'), width: 180, minWidth: 100 },
+      { prop: 'description', name: gT('roles.management.Description'), width: 320, minWidth: 130 },
+      { prop: 'usersCount', name: gT('roles.management.Users'), width: 50, minWidth: 70 },
       { name: '', width: 160, cellTemplate: this.actionsTemplate(), resizeable: false, canAutoResize: false, sortable: false, draggable: false }
     ];
 

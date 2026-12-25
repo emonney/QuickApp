@@ -4,9 +4,9 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { fadeInOut } from '../../services/animations';
 
@@ -15,7 +15,8 @@ import { fadeInOut } from '../../services/animations';
     templateUrl: './not-found.component.html',
     styleUrl: './not-found.component.scss',
     animations: [fadeInOut],
-    imports: [RouterLink, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLink, TranslatePipe]
 })
 export class NotFoundComponent {
 }

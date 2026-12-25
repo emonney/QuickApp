@@ -4,10 +4,10 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, OnInit, Input, inject, input, output, viewChild } from '@angular/core';
+import { Component, OnInit, Input, inject, input, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NgModel, NgForm, FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgSelectComponent, NgLabelTemplateDirective, NgOptionTemplateDirective } from '@ng-select/ng-select';
 
 import { AlertService, MessageSeverity } from '../../services/alert.service';
@@ -25,9 +25,10 @@ import { EqualValidator } from '../../directives/equal-validator.directive';
   selector: 'app-user-info',
   templateUrl: './user-info.component.html',
   styleUrl: './user-info.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule, AutofocusDirective, NgClass, EqualValidator, NgSelectComponent, NgLabelTemplateDirective,
-    NgOptionTemplateDirective, TranslateModule
+    NgOptionTemplateDirective, TranslatePipe
   ]
 })
 export class UserInfoComponent implements OnInit {

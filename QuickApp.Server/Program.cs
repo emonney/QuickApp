@@ -4,11 +4,13 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
+using Mapster;
+using MapsterMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Logging;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using OpenIddict.Validation.AspNetCore;
 using Quartz;
 using QuickApp.Core.Infrastructure;
@@ -184,7 +186,9 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-builder.Services.AddAutoMapper(typeof(Program));
+var mapperConfig = new TypeAdapterConfig();
+mapperConfig.Scan(typeof(Program).Assembly);
+builder.Services.AddSingleton<IMapper>(new Mapper(mapperConfig));
 
 // Configurations
 builder.Services.Configure<AppSettings>(builder.Configuration);

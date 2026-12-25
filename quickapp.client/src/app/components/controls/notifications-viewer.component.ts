@@ -4,11 +4,11 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, OnInit, OnDestroy, TemplateRef, inject, input, viewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, TemplateRef, inject, input, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription } from 'rxjs';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TableColumn, NgxDatatableModule, CellContext, HeaderCellContext } from '@siemens/ngx-datatable';
 
 import { AlertService, DialogType, MessageSeverity } from '../../services/alert.service';
@@ -23,7 +23,8 @@ import { Notification } from '../../models/notification.model';
   selector: 'app-notifications-viewer',
   templateUrl: './notifications-viewer.component.html',
   styleUrl: './notifications-viewer.component.scss',
-  imports: [NgxDatatableModule, NgbTooltip, NgClass, TranslateModule]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgxDatatableModule, NgbTooltip, NgClass, TranslatePipe]
 })
 export class NotificationsViewerComponent implements OnInit, OnDestroy {
   private alertService = inject(AlertService);
@@ -62,9 +63,9 @@ export class NotificationsViewerComponent implements OnInit, OnDestroy {
       const gT = (key: string) => this.translationService.getTranslation(key);
 
       this.columns = [
-        { prop: '', name: '', width: 10, headerTemplate: this.statusHeaderTemplate(), cellTemplate: this.statusTemplate(), resizeable: false, canAutoResize: false, sortable: false, draggable: false },
-        { prop: 'date', name: gT('notifications.Date'), cellTemplate: this.dateTemplate(), width: 30 },
-        { prop: 'body', name: gT('notifications.Notification'), cellTemplate: this.contenBodytTemplate(), width: 500 },
+        { prop: '', name: '', width: 40, headerTemplate: this.statusHeaderTemplate(), cellTemplate: this.statusTemplate(), resizeable: false, canAutoResize: false, sortable: false, draggable: false },
+        { prop: 'date', name: gT('notifications.Date'), cellTemplate: this.dateTemplate(), width: 50, minWidth: 90 },
+        { prop: 'body', name: gT('notifications.Notification'), cellTemplate: this.contenBodytTemplate(), width: 500, minWidth: 150 },
         { name: '', width: 80, cellTemplate: this.actionsTemplate(), resizeable: false, canAutoResize: false, sortable: false, draggable: false }
       ];
     }

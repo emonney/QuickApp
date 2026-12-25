@@ -4,9 +4,9 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, inject, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription } from 'rxjs';
 
@@ -23,8 +23,9 @@ import { RolesManagementComponent } from '../controls/roles-management.component
     templateUrl: './settings.component.html',
     styleUrl: './settings.component.scss',
     animations: [fadeInOut],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
-        RouterLink, TranslateModule, NgbNavModule,
+        RouterLink, TranslatePipe, NgbNavModule,
         UserInfoComponent, UserPreferencesComponent, UsersManagementComponent, RolesManagementComponent
     ]
 })

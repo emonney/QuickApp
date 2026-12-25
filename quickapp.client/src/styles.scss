@@ -112,8 +112,26 @@ textarea.form-control.left-status,
       }
     }
   }
+}
 
+// The dropdown opens in an overlay, outside the control, and gets a copy of the control's classes
+.ng-dropdown-panel.form-control {
+  width: var(--ng-select-width);
+  padding: 0;
 
+  &.ng-select-bottom {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  &.ng-select-top {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+.ng-select,
+.ng-dropdown-panel {
   &.pill-items {
     .ng-value-container .ng-value {
       background-color: inherit !important;

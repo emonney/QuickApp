@@ -403,7 +403,7 @@ export class Utilities {
   }
 
   public static baseUrl() {
-    let base = '';
+    let base: string;
 
     if (window.location.origin) {
       base = window.location.origin;
@@ -422,7 +422,7 @@ export class Utilities {
 
     const dayOfWeek = date.getDay();
     const dayOfMonth = date.getDate();
-    let sup = '';
+    let sup: string;
     const month = date.getMonth();
     const year = date.getFullYear();
 
@@ -444,11 +444,9 @@ export class Utilities {
   public static printTimeOnly(date: Date) {
     date = new Date(date);
 
-    let period = '';
     let minute = date.getMinutes().toString();
     let hour = date.getHours();
-
-    period = hour < 12 ? 'AM' : 'PM';
+    const period = hour < 12 ? 'AM' : 'PM';
 
     if (hour === 0) {
       hour = 12;

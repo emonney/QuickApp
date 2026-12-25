@@ -4,10 +4,10 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
-import { NgSelectComponent, NgOptionComponent } from '@ng-select/ng-select';
+import { TranslatePipe } from '@ngx-translate/core';
+import { NgLabelTemplateDirective, NgOptionTemplateDirective, NgSelectComponent } from '@ng-select/ng-select';
 
 import { AlertService, DialogType, MessageSeverity } from '../../services/alert.service';
 import { ConfigurationService } from '../../services/configuration.service';
@@ -20,13 +20,34 @@ import { Permissions } from '../../models/permission.model';
     selector: 'app-user-preferences',
     templateUrl: './user-preferences.component.html',
     styleUrl: './user-preferences.component.scss',
-    imports: [NgSelectComponent, FormsModule, NgOptionComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NgSelectComponent, NgLabelTemplateDirective, NgOptionTemplateDirective, FormsModule, TranslatePipe]
 })
 export class UserPreferencesComponent {
   private alertService = inject(AlertService);
   private accountService = inject(AccountService);
   themeManager = inject(ThemeManager);
   configurations = inject(ConfigurationService);
+
+  readonly languages = [
+    { value: 'en', label: 'preferences.English', isDefault: true },
+    { value: 'fr', label: 'preferences.French' },
+    { value: 'de', label: 'preferences.German' },
+    { value: 'es', label: 'preferences.Spanish' },
+    { value: 'pt', label: 'preferences.Portuguese' },
+    { value: 'zh', label: 'preferences.Chinese' },
+    { value: 'ko', label: 'preferences.Korean' },
+    { value: 'ar', label: 'preferences.Arabic' }
+  ];
+
+  readonly homePages = [
+    { value: '/', label: 'preferences.Dashboard', icon: 'fa-tachometer', isDefault: true, canView: true },
+    { value: '/customers', label: 'preferences.Customers', icon: 'fa-handshake-o', canView: this.canViewCustomers },
+    { value: '/products', label: 'preferences.Products', icon: 'fa-truck', canView: this.canViewProducts },
+    { value: '/orders', label: 'preferences.Orders', icon: 'fa-shopping-cart', canView: this.canViewOrders },
+    { value: '/about', label: 'preferences.About', icon: 'fa-info-circle', canView: true },
+    { value: '/settings', label: 'preferences.Settings', icon: 'fa-cog', canView: true }
+  ].filter(page => page.canView);
 
   reloadFromServer() {
     this.alertService.startLoadingMessage();

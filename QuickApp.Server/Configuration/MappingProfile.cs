@@ -4,61 +4,47 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-using AutoMapper;
+using Mapster;
 using Microsoft.AspNetCore.Identity;
 using QuickApp.Core.Models.Account;
-using QuickApp.Core.Models.Shop;
 using QuickApp.Core.Services.Account;
 using QuickApp.Server.ViewModels.Account;
-using QuickApp.Server.ViewModels.Shop;
 
 namespace QuickApp.Server.Configuration
 {
-    public class MappingProfile : Profile
+    // Members with matching names are mapped automatically, in both directions.
+    // Only mappings that differ from that need an entry here.
+    public class MappingProfile : IRegister
     {
-        public MappingProfile()
+        public void Register(TypeAdapterConfig config)
         {
-            CreateMap<ApplicationUser, UserVM>()
-                   .ForMember(d => d.Roles, map => map.Ignore());
-            CreateMap<UserVM, ApplicationUser>()
-                .ForMember(d => d.Roles, map => map.Ignore())
-                .ForMember(d => d.Id, map => map.Condition(src => src.Id != null));
+            config.NewConfig<ApplicationUser, UserVM>()
+                .Ignore(dest => dest.Roles!);
+            config.NewConfig<UserVM, ApplicationUser>()
+                .Ignore(dest => dest.Roles)
+                .IgnoreIf((src, dest) => src.Id == null, dest => dest.Id);
 
-            CreateMap<ApplicationUser, UserEditVM>()
-                .ForMember(d => d.Roles, map => map.Ignore());
-            CreateMap<UserEditVM, ApplicationUser>()
-                .ForMember(d => d.Roles, map => map.Ignore())
-                .ForMember(d => d.Id, map => map.Condition(src => src.Id != null));
+            config.NewConfig<ApplicationUser, UserEditVM>()
+                .Ignore(dest => dest.Roles!);
+            config.NewConfig<UserEditVM, ApplicationUser>()
+                .Ignore(dest => dest.Roles)
+                .IgnoreIf((src, dest) => src.Id == null, dest => dest.Id);
 
-            CreateMap<ApplicationUser, UserPatchVM>()
-                .ReverseMap();
+            config.NewConfig<ApplicationRole, RoleVM>()
+                .Map(dest => dest.Permissions, src => src.Claims)
+                .Map(dest => dest.UsersCount, src => src.Users.Count);
+            config.NewConfig<RoleVM, ApplicationRole>()
+                .IgnoreIf((src, dest) => src.Id == null, dest => dest.Id);
 
-            CreateMap<ApplicationRole, RoleVM>()
-                .ForMember(d => d.Permissions, map => map.MapFrom(s => s.Claims))
-                .ForMember(d => d.UsersCount, map => map.MapFrom(s => s.Users != null ? s.Users.Count : 0))
-                .ReverseMap();
-            CreateMap<RoleVM, ApplicationRole>()
-                .ForMember(d => d.Id, map => map.Condition(src => src.Id != null));
+            config.NewConfig<IdentityRoleClaim<string>, ClaimVM>()
+                .Map(dest => dest.Type, src => src.ClaimType)
+                .Map(dest => dest.Value, src => src.ClaimValue);
+            config.NewConfig<ClaimVM, IdentityRoleClaim<string>>()
+                .Map(dest => dest.ClaimType, src => src.Type)
+                .Map(dest => dest.ClaimValue, src => src.Value);
 
-            CreateMap<IdentityRoleClaim<string>, ClaimVM>()
-                .ForMember(d => d.Type, map => map.MapFrom(s => s.ClaimType))
-                .ForMember(d => d.Value, map => map.MapFrom(s => s.ClaimValue))
-                .ReverseMap();
-
-            CreateMap<ApplicationPermission, PermissionVM>()
-                .ReverseMap();
-
-            CreateMap<IdentityRoleClaim<string>, PermissionVM>()
-                .ConvertUsing(s => ((PermissionVM)ApplicationPermissions.GetPermissionByValue(s.ClaimValue))!);
-
-            CreateMap<Customer, CustomerVM>()
-                .ReverseMap();
-
-            CreateMap<Product, ProductVM>()
-                .ReverseMap();
-
-            CreateMap<Order, OrderVM>()
-                .ReverseMap();
+            config.NewConfig<IdentityRoleClaim<string>, PermissionVM>()
+                .MapWith(src => ((PermissionVM)ApplicationPermissions.GetPermissionByValue(src.ClaimValue))!);
         }
     }
 }

@@ -4,11 +4,11 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, OnInit, inject, output, viewChild } from '@angular/core';
+import { Component, OnInit, inject, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NgForm, FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 
 import { AlertService, MessageSeverity } from '../../services/alert.service';
@@ -21,7 +21,8 @@ import { GroupByPipe } from '../../pipes/group-by.pipe';
   selector: 'app-role-editor',
   templateUrl: './role-editor.component.html',
   styleUrl: './role-editor.component.scss',
-  imports: [FormsModule, NgClass, NgbTooltip, TranslateModule, GroupByPipe]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule, NgClass, NgbTooltip, TranslatePipe, GroupByPipe]
 })
 export class RoleEditorComponent implements OnInit {
   private alertService = inject(AlertService);

@@ -1,4 +1,4 @@
-# **QuickApp** - The AI-Ready Reference Architecture for Angular 21 / ASP.NET Core 10 Projects
+# **QuickApp** - The AI-Ready Reference Architecture for Angular 22 / ASP.NET Core 10 Projects
 
 [![MIT license](https://cdn.rawgit.com/emonney/tempa/7e9d69ad/MITLicense.png)](https://github.com/emonney/QuickApp/blob/master/LICENSE)
 [![VSIX Downloads](https://img.shields.io/visual-studio-marketplace/d/adentum.QuickApp-ASPNETCoreAngularXProjectTemplate)](https://marketplace.visualstudio.com/items?itemName=adentum.QuickApp-ASPNETCoreAngularXProjectTemplate)
@@ -7,7 +7,7 @@
 
 **A hardened full-stack foundation designed to be safely extended by AI.**
 
-QuickApp is an opinionated Angular 21 + ASP.NET Core 10 starter that solves the *boring, fragile, and security-sensitive* parts of modern web applications—authentication, authorization, role and user management, error handling, and architectural consistency—so that **AI tools (ChatGPT, Copilot, Claude, Cursor, etc.) can safely build on top of it**.
+QuickApp is an opinionated Angular 22 + ASP.NET Core 10 starter that solves the *boring, fragile, and security-sensitive* parts of modern web applications—authentication, authorization, role and user management, error handling, and architectural consistency—so that **AI tools (ChatGPT, Copilot, Claude, Cursor, etc.) can safely build on top of it**.
 
 > **Stop letting AI hallucinate your Auth and DB logic—give it a production-grade foundation to build on.**
 
@@ -82,14 +82,14 @@ AI performs best when the rules are clear. QuickApp makes the rules boring and o
 - ✅ **Complete user and role management system** - User CRUD operations, role assignment, permission-based access control, policy-based and resource-based authorization with custom handlers
 - ✅ **Role and permission-based authorization** with custom policies and handlers
 - ✅ **Clean API layering** - BaseApiController with consistent error handling
-- ✅ **DTO patterns** - AutoMapper integration for ViewModels
+- ✅ **DTO patterns** - Mapster integration for ViewModels
 - ✅ **Centralized validation** - Model sanitization and error handling
 - ✅ **Entity Framework Core** - Code First migrations with audit trails
 - ✅ **Repository and Unit of Work patterns** - Structured data access
 - ✅ **Swagger/OpenAPI** - Auto-generated API documentation
 - ✅ **Logging and configuration** - Already wired and ready
 
-### Frontend (Angular 21)
+### Frontend (Angular 22)
 - ✅ **Authentication and authorization guards** - Route protection built-in
 - ✅ **Complete user and role management UI** - Full admin interface for managing users, roles, and permissions with intuitive controls
 - ✅ **Consistent service patterns** - EndpointBase with automatic token refresh
@@ -185,6 +185,12 @@ git clone https://github.com/emonney/QuickApp.git
 ### Option 2: Visual Studio Template
 Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=adentum.QuickApp-ASPNETCoreAngularXProjectTemplate) and use **File → New Project → Web → QuickApp**.
 
+### Requirements
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [Node.js](https://nodejs.org) 22.22.3, 24.15 or 26 and later
+- SQL Server (LocalDB works for development)
+
 ### Setup Steps
 
 1. **Restore dependencies:**
@@ -260,7 +266,7 @@ Create:
 2. ViewModel (InvoiceVM.cs) with DataAnnotations validation
 3. Service interface and implementation
 4. Controller with CRUD endpoints (inherit BaseApiController)
-5. AutoMapper configuration
+5. Mapster configuration
 6. Angular model interface
 7. Angular endpoint service (extend EndpointBase)
 8. Angular component with list view
@@ -280,11 +286,11 @@ Follow the exact patterns from UserAccountController and UserRoleController exam
 - **ASP.NET Core 10** - Cross-platform web framework
 - **Entity Framework Core** - Code First ORM
 - **OpenIddict** - OAuth2/OIDC authentication
-- **AutoMapper** - Object-to-object mapping
+- **Mapster** - Object-to-object mapping
 - **Swagger/OpenAPI** - API documentation
 
 ### Frontend
-- **Angular 21** - Modern web framework
+- **Angular 22** - Modern web framework
 - **TypeScript** - Type-safe JavaScript
 - **Bootstrap 5** - Responsive UI framework
 - **RxJS** - Reactive programming
@@ -313,7 +319,7 @@ QuickApp proved the idea: give AI a known-good foundation and it stops guessing.
 | | QuickApp | NetForge |
 |---|---|---|
 | **Backend** | ASP.NET Core 10 + Controllers | ASP.NET Core 10 + Minimal APIs, vertical slices |
-| **Frontend** | Angular 21 | **React 19 or Angular 22** - you pick at setup |
+| **Frontend** | Angular 22 | **React 19 or Angular 22** - you pick at setup |
 | **Database** | SQL Server | **SQLite, PostgreSQL or SQL Server** - you pick at setup |
 | **Setup** | Clone and configure by hand | Configure in a browser, download a ready project |
 

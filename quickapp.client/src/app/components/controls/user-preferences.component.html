@@ -20,17 +20,14 @@
   <div class="row">
     <label for="language" class="col-sm-3 col-form-label">{{'preferences.Language' | translate}} </label>
     <div class="col-sm-4">
-      <ng-select id="language" [(ngModel)]="configurations.language" [searchable]="false" [clearable]="false" class="form-control">
-        <ng-option [value]="'en'">
-          {{'preferences.English' | translate}} <small class="text-muted"><i>({{'preferences.Default' | translate}})</i></small>
-        </ng-option>
-        <ng-option [value]="'fr'">{{'preferences.French' | translate}}</ng-option>
-        <ng-option [value]="'de'">{{'preferences.German' | translate}}</ng-option>
-        <ng-option [value]="'es'">{{'preferences.Spanish' | translate}}</ng-option>
-        <ng-option [value]="'pt'">{{'preferences.Portuguese' | translate}}</ng-option>
-        <ng-option [value]="'zh'">{{'preferences.Chinese' | translate}}</ng-option>
-        <ng-option [value]="'ko'">{{'preferences.Korean' | translate}}</ng-option>
-        <ng-option [value]="'ar'">{{'preferences.Arabic' | translate}}</ng-option>
+      <ng-select id="language" [items]="languages" bindLabel="label" bindValue="value" [(ngModel)]="configurations.language"
+                 [searchable]="false" [clearable]="false" class="form-control">
+        <ng-template ng-label-tmp ng-option-tmp let-item="item">
+          {{item.label | translate}}
+          @if (item.isDefault) {
+            <small class="text-muted"><i>({{'preferences.Default' | translate}})</i></small>
+          }
+        </ng-template>
       </ng-select>
     </div>
     <div class="col-sm-5">
@@ -47,22 +44,14 @@
   <div class="row">
     <label for="homePage" class="col-sm-3 col-form-label">{{'preferences.HomePage' | translate}} </label>
     <div class="col-sm-4">
-      <ng-select id="homePage" [(ngModel)]="configurations.homeUrl" [searchable]="false" [clearable]="false" class="form-control">
-        <ng-option [value]="'/'">
-          <i class=" fa fa-tachometer"></i> {{'preferences.Dashboard' | translate}}
-          <small class="text-muted"><i>({{'preferences.Default' | translate}})</i></small>
-        </ng-option>
-        @if (canViewCustomers) {
-          <ng-option [value]="'/customers'"><i class=" fa fa-handshake-o"></i> {{'preferences.Customers' | translate}}</ng-option>
-        }
-        @if (canViewProducts) {
-          <ng-option [value]="'/products'"><i class=" fa fa-truck"></i> {{'preferences.Products' | translate}}</ng-option>
-        }
-        @if (canViewOrders) {
-          <ng-option [value]="'/orders'"><i class=" fa fa-shopping-cart"></i> {{'preferences.Orders' | translate}}</ng-option>
-        }
-        <ng-option [value]="'/about'"><i class=" fa fa-info-circle"></i> {{'preferences.About' | translate}}</ng-option>
-        <ng-option [value]="'/settings'"><i class=" fa fa-cog"></i> {{'preferences.Settings' | translate}}</ng-option>
+      <ng-select id="homePage" [items]="homePages" bindLabel="label" bindValue="value" [(ngModel)]="configurations.homeUrl"
+                 [searchable]="false" [clearable]="false" class="form-control">
+        <ng-template ng-label-tmp ng-option-tmp let-item="item">
+          <i class="fa {{item.icon}}"></i> {{item.label | translate}}
+          @if (item.isDefault) {
+            <small class="text-muted"><i>({{'preferences.Default' | translate}})</i></small>
+          }
+        </ng-template>
       </ng-select>
     </div>
     <div class="col-sm-5">
@@ -79,14 +68,13 @@
   <div class="row">
     <label for="defaultTheme" class="col-sm-3 col-form-label">{{'preferences.Theme' | translate}} </label>
     <div class="col-sm-4">
-      <ng-select id="defaultTheme" [(ngModel)]="configurations.themeId" [searchable]="false" [clearable]="false" class="form-control theme-picker">
-        @for (theme of themeManager.themes; track theme) {
-          <ng-option [value]="theme.id">
-            <div class="theme-item" style="background-color: {{theme.background}}; color: {{theme.color}}">
-              {{'preferences.' + theme.name + 'Theme' | translate}} <span class="small">{{theme.isDark ? '(Dark)' : ''}}</span>
-            </div>
-          </ng-option>
-        }
+      <ng-select id="defaultTheme" [items]="themeManager.themes" bindLabel="name" bindValue="id" [(ngModel)]="configurations.themeId"
+                 [searchable]="false" [clearable]="false" class="form-control theme-picker">
+        <ng-template ng-label-tmp ng-option-tmp let-item="item">
+          <div class="theme-item" [style.background-color]="item.background" [style.color]="item.color">
+            {{'preferences.' + item.name + 'Theme' | translate}} <span class="small">{{item.isDark ? '(Dark)' : ''}}</span>
+          </div>
+        </ng-template>
       </ng-select>
     </div>
     <div class="col-sm-5">

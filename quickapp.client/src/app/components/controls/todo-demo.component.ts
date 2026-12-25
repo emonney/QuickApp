@@ -4,10 +4,10 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, OnInit, OnDestroy, TemplateRef, inject, input, viewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, TemplateRef, inject, input, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgbModal, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TableColumn, NgxDatatableModule, CellContext, HeaderCellContext } from '@siemens/ngx-datatable';
 
@@ -31,7 +31,8 @@ interface Todo {
   selector: 'app-todo-demo',
   templateUrl: './todo-demo.component.html',
   styleUrl: './todo-demo.component.scss',
-  imports: [SearchBoxComponent, NgxDatatableModule, FormsModule, AutofocusDirective, NgbTooltip, NgClass, TranslateModule]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [SearchBoxComponent, NgxDatatableModule, FormsModule, AutofocusDirective, NgbTooltip, NgClass, TranslatePipe]
 })
 export class TodoDemoComponent implements OnInit, OnDestroy {
   private alertService = inject(AlertService);
@@ -106,7 +107,7 @@ export class TodoDemoComponent implements OnInit, OnDestroy {
       {
         prop: 'completed',
         name: '',
-        width: 30,
+        width: 40,
         headerTemplate: this.statusHeaderTemplate(),
         cellTemplate: this.statusTemplate(),
         resizeable: false,
@@ -118,12 +119,14 @@ export class TodoDemoComponent implements OnInit, OnDestroy {
         prop: 'name',
         name: gT('todoDemo.management.Task'),
         width: 100,
+        minWidth: 90,
         cellTemplate: this.nameTemplate()
       },
       {
         prop: 'description',
         name: gT('todoDemo.management.Description'),
         width: 300,
+        minWidth: 120,
         cellTemplate: this.descriptionTemplate()
       },
       {

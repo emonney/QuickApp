@@ -4,13 +4,14 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, ElementRef, HostListener, input, output, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, input, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-search-box',
   templateUrl: './search-box.component.html',
   styleUrl: './search-box.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FormsModule]
 })
 export class SearchBoxComponent {

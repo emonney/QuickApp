@@ -4,7 +4,7 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, OnInit, OnDestroy, inject, viewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { AlertService, DialogType, MessageSeverity } from '../../services/alert.service';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartEvent, ChartType } from 'chart.js';
@@ -17,6 +17,7 @@ interface ChartEventArgs { event: ChartEvent; active: object[] }
   selector: 'app-statistics-demo',
   templateUrl: './statistics-demo.component.html',
   styleUrl: './statistics-demo.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [BaseChartDirective, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownButtonItem, NgbDropdownItem]
 })
 export class StatisticsDemoComponent implements OnInit, OnDestroy {

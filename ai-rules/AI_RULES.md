@@ -51,7 +51,7 @@ QuickApp.Server/
   ├── Controllers/      # API controllers
   ├── ViewModels/       # DTOs for API responses/requests
   ├── Authorization/   # Policies, requirements, handlers
-  └── Configuration/    # AutoMapper, OIDC config
+  └── Configuration/    # Mapster, OIDC config
 ```
 
 ### Entity Models
@@ -121,7 +121,7 @@ builder.Services.AddScoped<IProductService, ProductService>();
 3. ✅ **Use `[ApiController]`** attribute (inherited from BaseApiController)
 4. ✅ **All endpoints must be protected** - Use `[Authorize]`, `[Authorize(Policy)]`, or inline `AuthorizeAsync()` checks as appropriate
 5. ✅ **Use `[ProducesResponseType]`** attributes for Swagger documentation
-6. ✅ **Use AutoMapper** to convert between entities and ViewModels
+6. ✅ **Use Mapster** to convert between entities and ViewModels
 7. ✅ **Return `IActionResult`** (not concrete types)
 8. ✅ **Use appropriate HTTP status codes** (e.g., 200 OK, 201 Created, 204 NoContent, 400 BadRequest, 404 NotFound)
 9. ✅ **Validate ModelState** before processing
@@ -167,16 +167,18 @@ public async Task<IActionResult> GetUserById(string id)
 
 **Reference**: See `UserAccountController.cs` lines 39-55, 78-80, 126-132 for authorization patterns.
 
-### AutoMapper Configuration
+### Mapster Configuration
 
 **Location**: `QuickApp.Server/Configuration/MappingProfile.cs`
 
 **Mapping Rules:**
-1. ✅ **Add mappings for all new entities** to their ViewModels
-2. ✅ **Use `ReverseMap()`** when bidirectional mapping is needed
-3. ✅ **Use `ForMember()`** to customize property mappings
-4. ✅ **Use `Ignore()`** for properties that shouldn't be mapped
-5. ❌ **DO NOT add business logic** in mapping configuration
+1. ✅ **Matching property names need no configuration** - Mapster maps them automatically, in both directions
+2. ✅ **Add a `config.NewConfig<TSource, TDestination>()`** entry when names or shapes differ
+3. ✅ **Use `.Map(dest => dest.X, src => src.Y)`** to customize property mappings
+4. ✅ **Use `.Ignore(dest => dest.X)`** for properties that shouldn't be mapped, such as navigation collections
+5. ✅ **Use `.IgnoreIf((src, dest) => condition, dest => dest.X)`** to map conditionally
+6. ✅ **Use `_mapper.Map<TDestination>(source)`** in controllers, or `_mapper.Map(source, existing)` to update an entity
+7. ❌ **DO NOT add business logic** in mapping configuration
 
 ### Error Handling
 
@@ -231,14 +233,15 @@ quickapp.client/src/app/
 2. ✅ **Use `inject()` function** for dependency injection (not constructor injection)
 3. ✅ **Implement `OnInit`** for initialization logic
 4. ✅ **Use `fadeInOut` animation** from `services/animations`
-5. ✅ **Import `TranslateModule`** for i18n support
-6. ✅ **Use `AlertService`** for loading states and error messages
-7. ✅ **Use `loadingIndicator`** boolean for UI loading states
-8. ✅ **Cache data in `rowsCache`** for filtering/searching
-9. ✅ **Handle errors** in subscribe error callback
-10. ✅ **For main pages include page header with fadeInOut animation**. See `products.component.html` for the standard pattern.
-11. ❌ **DO NOT use constructor injection** - use `inject()` function
-12. ❌ **DO NOT make HTTP calls directly** - use endpoint services
+5. ✅ **Import `TranslatePipe`** for i18n support
+6. ✅ **Use signals for state the template shows.** Angular 22 components are `OnPush` by default, so changing a plain field in a callback does not update the screen. Components that keep state in plain fields, like the existing ones, need `changeDetection: ChangeDetectionStrategy.Eager`
+7. ✅ **Use `AlertService`** for loading states and error messages
+8. ✅ **Use `loadingIndicator`** boolean for UI loading states
+9. ✅ **Cache data in `rowsCache`** for filtering/searching
+10. ✅ **Handle errors** in subscribe error callback
+11. ✅ **For main pages include page header with fadeInOut animation**. See `products.component.html` for the standard pattern.
+12. ❌ **DO NOT use constructor injection** - use `inject()` function
+13. ❌ **DO NOT make HTTP calls directly** - use endpoint services
 
 ### Services
 
@@ -390,7 +393,7 @@ When creating a new entity with full CRUD:
 - [ ] Create interface in `QuickApp.Core/Services/{Domain}/Interfaces/I{EntityName}Service.cs`
 - [ ] Create service in `QuickApp.Core/Services/{Domain}/{EntityName}Service.cs`
 - [ ] Register service in `Program.cs`
-- [ ] Add AutoMapper mappings in `MappingProfile.cs`
+- [ ] Add Mapster mappings in `MappingProfile.cs`
 - [ ] Create controller in `QuickApp.Server/Controllers/{EntityName}Controller.cs` inheriting `BaseApiController`
 - [ ] Add authorization (policies or inline checks)
 - [ ] Update `ApplicationDbContext` if new DbSet needed
@@ -409,7 +412,7 @@ When creating a new entity with full CRUD:
 - [ ] Add translation keys to `public/locale/*.json` files
 - [ ] Use `AlertService` for loading states and errors
 - [ ] Wrap main content in `<div [@fadeInOut]>` animation
-- [ ] Import `TranslateModule` for i18n
+- [ ] Import `TranslatePipe` for i18n
 
 ---
 
@@ -432,7 +435,7 @@ When creating a new entity with full CRUD:
 - Extend EndpointBase for API services
 - Use AuthGuard on protected routes
 - Use AlertService for loading/errors
-- Use AutoMapper for entity ↔ ViewModel
+- Use Mapster for entity ↔ ViewModel
 - Use DataAnnotations for ViewModel validation
 - Protect all endpoints with authorization
 - Add translation keys for new UI text

@@ -7,36 +7,38 @@
     <SpaRoot>..\quickapp.client</SpaRoot>
     <SpaProxyLaunchCommand>npm start</SpaProxyLaunchCommand>
     <SpaProxyServerUrl>https://localhost:4200</SpaProxyServerUrl>
-    <Version>10.21.0</Version>
+    <Version>10.22.0</Version>
     <Company>www.ebenmonney.com</Company>
     <Authors>$(Company)</Authors>
     <Description>
-		AI-ready reference architecture for Angular 21/ASP.NET Core 10 Projects - A hardened Angular/ASP.NET Core foundation with 
+		AI-ready reference architecture for Angular 22/ASP.NET Core 10 Projects - A hardened Angular/ASP.NET Core foundation with 
 		secure authentication, authorization, role and user management, and consistent patterns designed to be safely extended by AI tools
 	</Description>
-    <Copyright>Copyright © 2024 www.ebenmonney.com</Copyright>
-    <PackageProjectUrl>https://www.ebenmonney.com/quickapp</PackageProjectUrl>
+    <Copyright>Copyright © 2026 www.ebenmonney.com</Copyright>
+    <PackageProjectUrl>https://github.com/emonney/QuickApp</PackageProjectUrl>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AutoMapper" Version="13.0.1" />
-    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
-    <PackageReference Include="MailKit" Version="4.14.1" />
-    <PackageReference Include="OpenIddict.AspNetCore" Version="7.2.0" />
-    <PackageReference Include="OpenIddict.EntityFrameworkCore" Version="7.2.0" />
-    <PackageReference Include="OpenIddict.Quartz" Version="7.2.0" />
-    <PackageReference Include="Quartz.Extensions.Hosting" Version="3.15.1" />
+    <PackageReference Include="Mapster" Version="10.0.16" />
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="MailKit" Version="5.2.0" />
+    <PackageReference Include="OpenIddict.AspNetCore" Version="7.10.1" />
+    <PackageReference Include="OpenIddict.EntityFrameworkCore" Version="7.10.1" />
+    <PackageReference Include="OpenIddict.Quartz" Version="7.10.1" />
+    <PackageReference Include="Quartz.Extensions.Hosting" Version="4.10.1" />
     <PackageReference Include="Serilog.Extensions.Logging.File" Version="3.0.0" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
-    <PackageReference Include="Microsoft.AspNetCore.JsonPatch" Version="10.0.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.1">
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
+    <!-- Lifts a version with a known vulnerability that OpenIddict and SqlClient still bring in -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.JsonPatch.SystemTextJson" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.SpaProxy">
-      <Version>10.0.1</Version>
+      <Version>10.0.16</Version>
     </PackageReference>
   </ItemGroup>
 

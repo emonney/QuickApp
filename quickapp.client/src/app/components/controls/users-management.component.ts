@@ -4,11 +4,11 @@
 // (c) 2024 www.ebenmonney.com/mit-license
 // ---------------------------------------
 
-import { Component, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { Component, OnInit, TemplateRef, inject, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TableColumn, NgxDatatableModule, CellContext } from '@siemens/ngx-datatable';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { AlertService, DialogType, MessageSeverity } from '../../services/alert.service';
 import { AppTranslationService } from '../../services/app-translation.service';
@@ -29,7 +29,8 @@ interface UserIndex extends User {
   selector: 'app-users-management',
   templateUrl: './users-management.component.html',
   styleUrl: './users-management.component.scss',
-  imports: [SearchBoxComponent, NgxDatatableModule, UserInfoComponent, TranslateModule]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [SearchBoxComponent, NgxDatatableModule, UserInfoComponent, TranslatePipe]
 })
 export class UsersManagementComponent implements OnInit {
   private alertService = inject(AlertService);
@@ -64,12 +65,12 @@ export class UsersManagementComponent implements OnInit {
 
     this.columns = [
       { prop: 'index', name: '#', width: 40, cellTemplate: this.indexTemplate(), canAutoResize: false },
-      { prop: 'jobTitle', name: gT('users.management.Title'), width: 50 },
-      { prop: 'userName', name: gT('users.management.UserName'), width: 90, cellTemplate: this.userNameTemplate() },
-      { prop: 'fullName', name: gT('users.management.FullName'), width: 120 },
-      { prop: 'email', name: gT('users.management.Email'), width: 140 },
-      { prop: 'roles', name: gT('users.management.Roles'), width: 120, cellTemplate: this.rolesTemplate() },
-      { prop: 'phoneNumber', name: gT('users.management.PhoneNumber'), width: 100 }
+      { prop: 'jobTitle', name: gT('users.management.Title'), width: 50, minWidth: 50 },
+      { prop: 'userName', name: gT('users.management.UserName'), width: 90, minWidth: 70, cellTemplate: this.userNameTemplate() },
+      { prop: 'fullName', name: gT('users.management.FullName'), width: 120, minWidth: 80 },
+      { prop: 'email', name: gT('users.management.Email'), width: 140, minWidth: 100 },
+      { prop: 'roles', name: gT('users.management.Roles'), width: 120, minWidth: 80, cellTemplate: this.rolesTemplate() },
+      { prop: 'phoneNumber', name: gT('users.management.PhoneNumber'), width: 100, minWidth: 90 }
     ];
 
     if (this.canManageUsers) {

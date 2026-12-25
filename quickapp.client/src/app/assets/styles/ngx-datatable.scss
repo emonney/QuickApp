@@ -475,5 +475,11 @@ $datatable-summary-row-background-hover: #ddd !default;
 .ngx-datatable {
   .datatable-body {
     overflow-x: hidden;
+
+    // The body is a grid: in flow, the loading bar takes a row and pushes the data down
+    .custom-loading-indicator-wrapper {
+      position: absolute;
+      inset-inline: 0;
+    }
   }
 }

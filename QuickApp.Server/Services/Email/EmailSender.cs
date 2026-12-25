@@ -76,9 +76,9 @@ namespace QuickApp.Server.Services.Email
                     client.AuthenticationMechanisms.Remove("XOAUTH2");
 
                     if (!string.IsNullOrWhiteSpace(config.Username))
-                        await client.AuthenticateAsync(config.Username, config.Password).ConfigureAwait(false);
+                        await client.AuthenticateAsync(config.Username, config.Password ?? string.Empty).ConfigureAwait(false);
 
-                    await client.SendAsync(message).ConfigureAwait(false);
+                    await client.SendAsync(new SmtpSendRequest(message)).ConfigureAwait(false);
                     await client.DisconnectAsync(true).ConfigureAwait(false);
                 }
 
