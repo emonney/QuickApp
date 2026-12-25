@@ -176,7 +176,7 @@ namespace QuickApp.Core.Services.Account
         {
             if (!await _userManager.CheckPasswordAsync(user, password))
             {
-                if (!_userManager.SupportsUserLockout)
+                if (_userManager.SupportsUserLockout)
                     await _userManager.AccessFailedAsync(user);
 
                 return false;

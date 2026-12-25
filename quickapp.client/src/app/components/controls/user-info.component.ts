@@ -172,7 +172,7 @@ export class UserInfoComponent implements OnInit {
       this.showErrorAlert('Confirmation password is required', 'Please enter the confirmation password');
 
     if ((this.isChangePassword || this.isNewUser) && this.newPassword()?.valid && this.confirmPassword()?.errors?.['validateEqual'])
-      this.showErrorAlert('Passwword mismatch', 'New password and confirmation password do not match');
+      this.showErrorAlert('Password mismatch', 'New password and confirmation password do not match');
 
     if (this.canAssignRoles && !this.roles()?.valid)
       this.showErrorAlert('Roles is required', 'Please select a minimum of 1 role');
