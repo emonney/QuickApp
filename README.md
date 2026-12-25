@@ -85,7 +85,6 @@ AI performs best when the rules are clear. QuickApp makes the rules boring and o
 - ✅ **DTO patterns** - Mapster integration for ViewModels
 - ✅ **Centralized validation** - Model sanitization and error handling
 - ✅ **Entity Framework Core** - Code First migrations with audit trails
-- ✅ **Repository and Unit of Work patterns** - Structured data access
 - ✅ **Swagger/OpenAPI** - Auto-generated API documentation
 - ✅ **Logging and configuration** - Already wired and ready
 

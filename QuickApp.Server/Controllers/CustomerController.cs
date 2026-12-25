@@ -48,7 +48,7 @@ namespace QuickApp.Server.Controllers
         public async Task<string> Email()
         {
             var recipientName = "QickApp Tester"; //         <===== Put the recipient's name here
-            var recipientEmail = "test@ebenmonney.com"; //   <===== Put the recipient's email here
+            var recipientEmail = "test@example.com"; //   <===== Put the recipient's email here
 
             var message = EmailTemplates.GetTestEmail(recipientName, DateTime.UtcNow);
 
