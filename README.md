@@ -188,6 +188,7 @@ Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.co
 ### Requirements
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Visual Studio 2026, if you use Visual Studio (2022 cannot build .NET 10 projects)
 - [Node.js](https://nodejs.org) 22.22.3, 24.15 or 26 and later
 - SQL Server (LocalDB works for development)
 
