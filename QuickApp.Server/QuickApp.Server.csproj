@@ -7,7 +7,7 @@
     <SpaRoot>..\quickapp.client</SpaRoot>
     <SpaProxyLaunchCommand>npm start</SpaProxyLaunchCommand>
     <SpaProxyServerUrl>https://localhost:4200</SpaProxyServerUrl>
-    <Version>10.22.0</Version>
+    <Version>10.22.1</Version>
     <Company>www.ebenmonney.com</Company>
     <Authors>$(Company)</Authors>
     <Description>
