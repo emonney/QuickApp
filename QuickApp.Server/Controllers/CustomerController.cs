@@ -5,6 +5,7 @@
 // ---------------------------------------
 
 using MapsterMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using QuickApp.Core.Services;
 using QuickApp.Core.Services.Shop;
@@ -15,6 +16,7 @@ namespace QuickApp.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class CustomerController : ControllerBase
     {
         private readonly IMapper _mapper;

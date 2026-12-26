@@ -128,5 +128,6 @@ Authorization: Bearer {{login.response.body.$.access_token}}
 ### Get dummy customers
 GET {{QuickApp.Client_HostAddress}}/api/Customer
 Accept: */*
+Authorization: Bearer {{login.response.body.$.access_token}}
 
 ### ... Add more APIs here
