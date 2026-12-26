@@ -1,9 +1,9 @@
 # **QuickApp** - The AI-Ready Reference Architecture for Angular 22 / ASP.NET Core 10 Projects
 
 [![MIT license](https://cdn.rawgit.com/emonney/tempa/7e9d69ad/MITLicense.png)](https://github.com/emonney/QuickApp/blob/master/LICENSE)
-[![VSIX Downloads](https://img.shields.io/visual-studio-marketplace/d/adentum.QuickApp-ASPNETCoreAngularXProjectTemplate)](https://marketplace.visualstudio.com/items?itemName=adentum.QuickApp-ASPNETCoreAngularXProjectTemplate)
+[![Visual Studio extension](https://img.shields.io/badge/Visual%20Studio-extension-5C2D91)](https://marketplace.visualstudio.com/items?itemName=adentum.QuickApp-ASPNETCoreAngularXProjectTemplate)
 [![Twitter Follow](https://img.shields.io/twitter/follow/kommand?style=social)](https://twitter.com/kommand)
-[![YouTube Channel](https://img.shields.io/youtube/channel/subscribers/@EbenMonney?label=YouTube&style=social)](https://www.youtube.com/@EbenMonney)
+[![YouTube Channel](https://img.shields.io/badge/YouTube-EbenMonney-FF0000?logo=youtube)](https://www.youtube.com/@EbenMonney)
 
 **A hardened full-stack foundation designed to be safely extended by AI.**
 
