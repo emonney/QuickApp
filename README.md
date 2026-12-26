@@ -19,7 +19,7 @@ QuickApp is an opinionated Angular 22 + ASP.NET Core 10 starter that solves the 
 
 [![QuickApp Demo](https://github.com/emonney/QuickApp/blob/9b122b7f3c38121699d3ec41b700474e192abe37/QuickApp.gif?raw=true)](https://www.youtube.com/watch?v=Wuh7NIZ96jA)
 
-[LIVE DEMO](https://quickapp-standard.ebenmonney.com) | [Video Demo](https://www.youtube.com/watch?v=Wuh7NIZ96jA) | [📺 YouTube Channel](https://www.youtube.com/@EbenMonney)
+[LIVE DEMO](https://quickapp-standard.ebenmonney.com) | [DOCUMENTATION](https://docs.ebenmonney.com/quickapp/) | [Video Demo](https://www.youtube.com/watch?v=Wuh7NIZ96jA) | [📺 YouTube Channel](https://www.youtube.com/@EbenMonney)
 
 > **Building something new?** QuickApp's successor is **[NetForge](https://netforge.ebenmonney.com)** — same philosophy, current stack: .NET 10 with **React 19 *or* Angular 22**, your choice of SQLite / PostgreSQL / SQL Server, and multi-tenancy, audit trails, webhooks and a permissions UI in the box. [See what changed ↓](#where-quickapp-went-next-netforge)
 
@@ -327,15 +327,10 @@ QuickApp proved the idea: give AI a known-good foundation and it stops guessing.
 
 **Same guarantee that made QuickApp work, held to a higher bar:** every feature is built so **AI can extend it from a single prompt** *and* **a human can review the result without spelunking**. Those two are inseparable — code an AI can safely change is code a person can safely read.
 
-### Three ways in
+### Two ways in
 
 - **[Configure and download](https://netforge.ebenmonney.com)** - pick your frontend, database and features; get a working project. This is the QuickApp workflow, minus the manual wiring.
-- **[Describe it and let AI build it](https://ebenmonney.com/build)** - write a paragraph about your app, get a running preview you can open in a browser.
 - **Editor extensions** - [VS Code](https://marketplace.visualstudio.com/items?itemName=adentum.netforge) or [Visual Studio](https://marketplace.visualstudio.com/items?itemName=adentum.netforge-vs), or `dotnet new install NetForge.Templates` for the free tier.
-
-### AI builds it. A human's got your back.
-
-Every AI build is backed by a real senior developer — free, on every plan. If the AI gets something wrong, you are not left debugging a black box on your own.
 
 ### No lock-in, whichever way you start
 
@@ -343,7 +338,7 @@ What you get is a **standard ASP.NET Core + React/Angular application** on the d
 
 **QuickApp is not going anywhere** — it stays MIT-licensed and maintained. NetForge is where the new work happens.
 
-> **[netforge.ebenmonney.com](https://netforge.ebenmonney.com)** · [Live demo](https://netforge-react.ebenmonney.com) · [Angular demo](https://netforge-angular.ebenmonney.com) · [Docs](https://docs.netforge.ebenmonney.com)
+> **[netforge.ebenmonney.com](https://netforge.ebenmonney.com)** · [Live demo](https://netforge-react.ebenmonney.com) · [Angular demo](https://netforge-angular.ebenmonney.com) · [Docs](https://docs.ebenmonney.com/netforge/)
 
 ---
 
@@ -354,6 +349,7 @@ What you get is a **standard ASP.NET Core + React/Angular application** on the d
 - [QuickApp STANDARD](https://ebenmonney.com/store) | [Live Demo](https://quickapp-standard.ebenmonney.com/)
 
 ### Documentation
+- [QuickApp documentation](https://docs.ebenmonney.com/quickapp/) - [install and first run](https://docs.ebenmonney.com/quickapp/install-and-first-run), [deploying](https://docs.ebenmonney.com/quickapp/deploying), [updating](https://docs.ebenmonney.com/quickapp/updating) and more
 - [📺 YouTube Channel - Tutorials & Walkthroughs](https://www.youtube.com/@EbenMonney) - Learn QuickApp through video tutorials
 - [ASP.NET Core Documentation](https://go.microsoft.com/fwlink/?LinkId=518008)
 - [Entity Framework Core](https://docs.microsoft.com/en-us/ef/#pivot=efcore)
