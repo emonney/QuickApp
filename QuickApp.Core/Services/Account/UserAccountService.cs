@@ -174,6 +174,9 @@ namespace QuickApp.Core.Services.Account
 
         public async Task<bool> CheckPasswordAsync(ApplicationUser user, string password)
         {
+            if (await _userManager.IsLockedOutAsync(user))
+                return false;
+
             if (!await _userManager.CheckPasswordAsync(user, password))
             {
                 if (_userManager.SupportsUserLockout)
