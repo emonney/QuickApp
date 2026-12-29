@@ -357,7 +357,7 @@ What you get is a **standard ASP.NET Core + React/Angular application** on the d
 
 ### Support
 - [GitHub Issues](https://github.com/emonney/QuickApp/issues) - bug reports, questions and feature requests
-- [Become a Sponsor](https://github.com/sponsors/emonney) - Get access to PRO/STANDARD versions and priority support
+- [Become a Sponsor](https://github.com/sponsors/emonney) - Keep the free edition going, and get 20% off the PRO/STANDARD versions
 
 ---
 
