@@ -21,7 +21,7 @@ QuickApp is an opinionated Angular 22 + ASP.NET Core 10 starter that solves the 
 
 [LIVE DEMO](https://quickapp-standard.ebenmonney.com) | [DOCUMENTATION](https://docs.ebenmonney.com/quickapp/) | [Video Demo](https://www.youtube.com/watch?v=Wuh7NIZ96jA) | [📺 YouTube Channel](https://www.youtube.com/@EbenMonney)
 
-> **Building something new?** QuickApp's successor is **[NetForge](https://netforge.ebenmonney.com)** — same philosophy, current stack: .NET 10 with **React 19 *or* Angular 22**, your choice of SQLite / PostgreSQL / SQL Server, and multi-tenancy, audit trails, webhooks and a permissions UI in the box. [See what changed ↓](#where-quickapp-went-next-netforge)
+> **Need React, another database or multi-tenancy?** Look at **[NetForge](https://netforge.ebenmonney.com)**, our other starter: .NET 10 with **React 19 *or* Angular 22**, your choice of SQLite / PostgreSQL / SQL Server, and multi-tenancy, audit trails, webhooks and a permissions UI in the box. Both are in active development. [Compare the two ↓](#quickapp-or-netforge)
 
 ---
 
@@ -312,9 +312,9 @@ The goal is simple:
 
 ---
 
-## Where QuickApp Went Next: **NetForge**
+## QuickApp or NetForge?
 
-QuickApp proved the idea: give AI a known-good foundation and it stops guessing. **[NetForge](https://netforge.ebenmonney.com)** is that idea rebuilt from scratch for the current stack — same philosophy, same author, ten years of QuickApp lessons baked in.
+QuickApp proved the idea: give AI a known-good foundation and it stops guessing. **[NetForge](https://netforge.ebenmonney.com)** takes the same idea to more stacks and larger apps. Same philosophy, same author, and **both are in active development**, so pick the one that fits your project.
 
 | | QuickApp | NetForge |
 |---|---|---|
@@ -323,9 +323,9 @@ QuickApp proved the idea: give AI a known-good foundation and it stops guessing.
 | **Database** | SQL Server | **SQLite, PostgreSQL or SQL Server** - you pick at setup |
 | **Setup** | Clone and configure by hand | Configure in a browser, download a ready project |
 
-**What NetForge adds beyond the stack refresh:** multi-tenancy, a permissions system with a real admin UI, audit trails, background jobs, webhooks, file uploads, global search, a drag-and-drop dashboard, i18n with RTL, PWA, and a component library that looks finished on first run.
+**What NetForge adds:** multi-tenancy, a permissions system with a real admin UI, audit trails, background jobs, webhooks, file uploads, global search, a drag-and-drop dashboard, i18n with RTL, PWA, and a component library that looks finished on first run.
 
-**Same guarantee that made QuickApp work, held to a higher bar:** every feature is built so **AI can extend it from a single prompt** *and* **a human can review the result without spelunking**. Those two are inseparable — code an AI can safely change is code a person can safely read.
+**The same promise as QuickApp:** every feature is built so **AI can extend it from a single prompt** *and* **a human can review the result without spelunking**. Those two are inseparable — code an AI can safely change is code a person can safely read.
 
 ### Two ways in
 
@@ -336,7 +336,7 @@ QuickApp proved the idea: give AI a known-good foundation and it stops guessing.
 
 What you get is a **standard ASP.NET Core + React/Angular application** on the database you chose. Download it and host it anywhere, self-host it in-house, or let us host it. No proprietary runtime, no framework you can only run on our infrastructure, no way for us to hold your project hostage. You own the code the moment you have it — exactly like QuickApp.
 
-**QuickApp is not going anywhere** — it stays MIT-licensed and maintained. NetForge is where the new work happens.
+**Choose QuickApp** when you want Angular and SQL Server in a smaller codebase with ordinary controllers and services. It stays MIT-licensed and in active development.
 
 > **[netforge.ebenmonney.com](https://netforge.ebenmonney.com)** · [Live demo](https://netforge-react.ebenmonney.com) · [Angular demo](https://netforge-angular.ebenmonney.com) · [Docs](https://docs.ebenmonney.com/netforge/)
 
