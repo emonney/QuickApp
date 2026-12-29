@@ -203,14 +203,9 @@ Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.co
    npm install
    ```
 
-2. **Configure database connection** in `appsettings.json`
+2. **Configure database connection** in `appsettings.json`. The app creates the database when it starts for the first time.
 
-3. **Run migrations:**
-   ```bash
-   dotnet ef database update
-   ```
-
-4. **Launch:**
+3. **Launch:**
    - Backend: `F5` or `dotnet run` from `QuickApp.Server`
    - Frontend: `npm start` from `quickapp.client`
 
