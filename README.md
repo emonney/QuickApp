@@ -362,7 +362,7 @@ QuickApp is actively maintained on [GitHub](https://github.com/emonney/QuickApp)
 - ⭐ [Starring the repository](https://github.com/emonney/QuickApp)
 - 💰 [Sponsoring on GitHub](https://github.com/sponsors/emonney)
 - ⭐ [Rating on Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=adentum.QuickApp-ASPNETCoreAngularXProjectTemplate#review-details)
-- 🔧 Submitting pull requests
+- 🔧 Submitting pull requests (`npm ci` and `npm test` in the `tests` folder use the app in a browser, as GitHub does with every pull request)
 - 💡 Suggesting improvements
 - 📢 Sharing with others
 
