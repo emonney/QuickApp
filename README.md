@@ -21,7 +21,7 @@ QuickApp is an opinionated Angular 22 + ASP.NET Core 10 starter that solves the 
 
 [LIVE DEMO](https://quickapp-standard.ebenmonney.com) | [DOCUMENTATION](https://docs.ebenmonney.com/quickapp/) | [Video Demo](https://www.youtube.com/watch?v=Wuh7NIZ96jA) | [📺 YouTube Channel](https://www.youtube.com/@EbenMonney)
 
-> **Need React, another database or multi-tenancy?** Look at **[NetForge](https://netforge.ebenmonney.com)**, our other starter: .NET 10 with **React 19 *or* Angular 22**, your choice of SQLite / PostgreSQL / SQL Server, and multi-tenancy, audit trails, webhooks and a permissions UI in the box. Both are in active development. [Compare the two ↓](#quickapp-or-netforge)
+> **Need React, another database or multi-tenancy?** Look at **[NetForge](https://netforge.ebenmonney.com)**, our newer-generation starter: .NET 10 with **React 19 *or* Angular 22**, your choice of SQLite / PostgreSQL / SQL Server, and multi-tenancy, audit trails, webhooks and a permissions UI in the box. Both are in active development. [Compare the two ↓](#quickapp-or-netforge)
 
 ---
 
