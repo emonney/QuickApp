@@ -5,7 +5,7 @@
 //   README=1 npm test             also runs the README's commands and opens its links
 import assert from 'node:assert/strict';
 import { execFileSync, execSync, spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { request } from 'node:http';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -16,7 +16,8 @@ import { chromium } from 'playwright-core';
 const root = resolve(import.meta.dirname, '..');
 const readme = readFileSync(join(root, 'README.md'), 'utf8');
 const texts = JSON.parse(readFileSync(join(root, 'quickapp.client/public/locale/en.json'), 'utf8'));
-const work = mkdtempSync(join(tmpdir(), 'quickapp-'));
+// With its full name: .NET opens a database under that one, and SQL Server takes C:\Users\RUNNER~1 for another file.
+const work = realpathSync.native(mkdtempSync(join(tmpdir(), 'quickapp-')));
 const published = process.env.APP ? resolve(process.env.APP) : join(work, 'app');
 const PUBLIC_URL = 'https://app.example.com';
 const PORT = Number(process.env.PORT ?? 5790);
@@ -272,7 +273,7 @@ async function start(path = '/', args = ['QuickApp.Server.dll'], cwd = published
   child.stderr.on('data', (part) => (said += part));
   child.ended = new Promise((done) => child.on('exit', done));
   for (let waited = 0; ; waited += 250) {
-    if (child.exitCode !== null || waited > 240_000) throw new Error(`The app didn't start:\n${said.slice(-3000)}`);
+    if (child.exitCode !== null || waited > 240_000) throw new Error(`The app didn't start:\n${said.split('\n').filter((line) => !/^\s+at /.test(line)).join('\n').slice(-3000)}`);
     if (await call('GET', path).then((a) => a.status === 200, () => false)) return child;
     await new Promise((next) => setTimeout(next, 250));
   }
